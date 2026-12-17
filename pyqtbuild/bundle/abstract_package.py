@@ -16,10 +16,9 @@ from .verbose import verbose
 class AbstractPackage(ABC):
     """ This specifies the API of a package. """
 
-    # This is set if the version of the Qt module is not the same as the
-    # version of the Qt installation and so must be specified on the command
-    # line.
-    qt_module_version_required = False
+    # This is set if the version of the package is not the same as the version
+    # of the Qt installation and so must be specified on the command line.
+    package_version_required = False
 
     def __init__(self, qt_dir, version_str=None):
         """ Initialise the package. """
@@ -33,13 +32,13 @@ class AbstractPackage(ABC):
         # We don't support anything older that the current LTS release.
         if self.qt_version < (5, 15, 0):
             raise UserException(
-                    "Version of Qt older than v5.15 are not supported")
+                    "Versions of Qt older than v5.15 are not supported")
 
-        # Parse any Qt module version string.
+        # Parse any package version string.
         if version_str:
             self._version = self._parse_version(version_str)
 
-            if not self.qt_module_version_required:
+            if not self.package_version_required:
                 # If we set the maintenance number to 0 then this will be the
                 # version of Qt the wheel was built against.  (This is not a
                 # valid assumption on Windows because of the QAxContainer
@@ -51,9 +50,9 @@ class AbstractPackage(ABC):
                     raise UserException(
                             "The version of Qt being bundled is too old")
         else:
-            if self.qt_module_version_required:
+            if self.package_version_required:
                 raise UserException(
-                        "The version of the Qt module must be specified")
+                        "The version of the package must be specified")
 
             # Default to the Qt version.
             self._version = self.qt_version

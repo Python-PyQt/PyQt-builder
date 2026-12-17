@@ -101,18 +101,18 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
     package_title = package_name.replace('_', '-')
     qt_version_suffix = '-Qt' + version_str[0]
 
-    # Determine sub-wheel dependent values'
+    # Determine sub-wheel dependent values.
     subwheel_full_name = f'{package_title}Subwheel{qt_version_suffix}'
+    package_requires = ['']
 
     if subwheel is True:
         package_full_name = subwheel_full_name
-        package_requires = ''
     elif subwheel is False:
         package_full_name = package_title + qt_version_suffix
-        package_requires = f'Requires-Dist: {subwheel_full_name} (=={version_str})\n'
+        package_requires.append(
+                f'Requires-Dist: {subwheel_full_name} (=={version_str})')
     else:
         package_full_name = package_title + qt_version_suffix
-        package_requires = ''
 
     # Construct the name of the wheel.
     name_parts = [package_full_name.replace('-', '_').lower()]
@@ -153,6 +153,13 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
         if openssl:
             package.bundle_openssl(target_qt_dir, openssl_dir, platform_tag)
 
+    # If the package has a version number different to the Qt installation
+    # version then add a dependency to the Qt version.
+    if package.package_version_required:
+        qt_major = package.qt_version[0]
+        package_requires.append(
+                f'Requires-Dist: PyQt{qt_major}-Qt{qt_major} (>={package.qt_version_str})')
+
     # Populate the .dist-info directory from the prototypes.
     proto_dir = os.path.join(os.path.dirname(__file__), 'qt_wheel_distinfo')
     for proto in os.listdir(proto_dir):
@@ -166,7 +173,7 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
             metadata = metadata.replace('@RB_PACKAGE@', package_title)
             metadata = metadata.replace('@RB_PACKAGE_NAME@', package_full_name)
             metadata = metadata.replace('@RB_PACKAGE_REQUIRES@',
-                    package_requires)
+                    '\n'.join(package_requires))
             metadata = metadata.replace('@RB_VERSION@', package_version)
             metadata = metadata.replace('@RB_LICENSE@',
                     "LGPL v3" if lgpl else "GPL v3")

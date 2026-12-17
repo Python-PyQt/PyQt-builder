@@ -1,15 +1,12 @@
 Metadata-Version: 2.1
 Name: @RB_PACKAGE_NAME@
 Version: @RB_VERSION@
-Summary: The subset of a Qt installation needed by @RB_PACKAGE@.
+Summary: The subset of a Qt installation needed by @RB_PACKAGE@
 Home-page: https://www.riverbankcomputing.com/software/pyqt/
 Author: Riverbank Computing Limited
 Author-email: info@riverbankcomputing.com
-License: @RB_LICENSE@
-Platform: Linux
-Platform: macOS
-Platform: Windows
-@RB_PACKAGE_REQUIRES@
+License: @RB_LICENSE@@RB_PACKAGE_REQUIRES@
+
 This package contains the subset of a Qt installation that is required by
 @RB_PACKAGE@.  It would normally be installed automatically by pip when
 you install @RB_PACKAGE@.

@@ -23,9 +23,9 @@ _QT_METADATA = {
 class PyQt6_Pdf(AbstractPackage):
     """ The PyQt6-Pdf package. """
 
-    # The Qt module version is not the same as the Qt version and so must be
+    # The package version is not the same as the Qt version and so must be
     # specified on the command line.
-    qt_module_version_required = True
+    package_version_required = True
 
     def get_qt_metadata(self):
         """ Return the package-specific meta-data describing the parts of Qt to

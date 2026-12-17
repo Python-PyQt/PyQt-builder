@@ -11,7 +11,9 @@ from ..qt_metadata import VersionedMetadata
 _QT_METADATA = {
     'QtPdf':
         VersionedMetadata(version=(6, 140, 0),
-                lib_deps={'': ('QtPdfQuick', )}),
+            lib_deps={'': ('QtPdfQuick', )},
+            sboms=('qtpdf', ),
+        ),
 
     'QtPdfWidgets':
         VersionedMetadata(version=(6, 140, 0)),

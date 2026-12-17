@@ -68,8 +68,8 @@ class AbstractPackage(ABC):
 
         # This default implementation does nothing.
 
-    def bundle_qt(self, target_qt_dir, platform_tag, exclude, ignore_missing,
-            bindings=True, subwheel=None):
+    def bundle_qt(self, target_qt_dir, distinfo_dir, platform_tag, exclude,
+            ignore_missing, bindings=True, subwheel=None):
         """ Bundle the relevant parts of the Qt installation.  Returns True if
         the LGPL applies to all bundled parts.
         """
@@ -123,8 +123,8 @@ class AbstractPackage(ABC):
 
             lgpl = lgpl and metadata.lgpl
 
-            metadata.bundle(name, target_qt_dir, self._qt_dir, platform_tag,
-                    self.qt_version, ignore_missing, subwheel)
+            metadata.bundle(name, target_qt_dir, distinfo_dir, self._qt_dir,
+                    platform_tag, self.qt_version, ignore_missing, subwheel)
 
         return lgpl
 

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-2-Clause
 
-# Copyright (c) 2024 Phil Thompson <phil@riverbankcomputing.com>
+# Copyright (c) 2026 Phil Thompson <phil@riverbankcomputing.com>
 
 
 from ..abstract_package import AbstractPackage
@@ -10,11 +10,16 @@ from ..qt_metadata import VersionedMetadata
 # The Qt meta-data for this package.
 _QT_METADATA = {
     'QtDataVisualization': (
+        VersionedMetadata(version=(6, 12, 0), lgpl=False,
+            lib_deps={'': ('QtDataVisualizationQml', )},
+            sboms=('qtdatavisualization', ),
+        ),
         # It's likely that the QML library was required from the start.
-        VersionedMetadata(version=(6, 5, 0),
-                lib_deps={'': ('QtDataVisualizationQml', )},
-                lgpl=False),
-        VersionedMetadata(version=(6, 1, 0), lgpl=False))
+        VersionedMetadata(version=(6, 5, 0), lgpl=False,
+            lib_deps={'': ('QtDataVisualizationQml', )},
+        ),
+        VersionedMetadata(version=(6, 1, 0), lgpl=False)
+    )
 }
 
 

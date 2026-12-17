@@ -52,8 +52,8 @@ def main():
     parser.add_argument('--openssl-dir', metavar='DIR',
             help="replace the OpenSSL DLLs with the versions in DIR")
 
-    parser.add_argument('--qt-module-version', metavar='VERSION',
-            help="use VERSION as the Qt module version instead of the Qt "
+    parser.add_argument('--package-version', metavar='VERSION',
+            help="use VERSION as the package version instead of the Qt "
                     "installation version")
 
     parser.add_argument('--qt-dir', metavar='DIR', required=True,
@@ -62,8 +62,8 @@ def main():
     parser.add_argument('--suffix', metavar='SUFFIX',
             help="append SUFFIX to the Qt version number")
 
-    parser.add_argument(dest='packages', nargs=1, help="the PyQt package",
-            metavar="PACKAGE")
+    parser.add_argument(dest='packages', nargs=1,
+            help="the PyQt package (e.g. PyQt6-WebEngine)", metavar="PACKAGE")
 
     parser.add_argument('--subwheel', choices=('generate', 'exclude'),
             default=None,
@@ -92,7 +92,7 @@ def main():
                 build_tag=args.build_tag, suffix=args.suffix,
                 msvc_runtime=args.msvc_runtime, openssl=args.openssl,
                 openssl_dir=args.openssl_dir, exclude=args.exclude, arch=arch,
-                subwheel=subwheel, qt_module_version=args.qt_module_version,
+                subwheel=subwheel, package_version=args.package_version,
                 ignore_missing=args.ignore_missing)
     except Exception as e:
         handle_exception(e)

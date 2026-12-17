@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-2-Clause
 
-# Copyright (c) 2024 Phil Thompson <phil@riverbankcomputing.com>
+# Copyright (c) 2026 Phil Thompson <phil@riverbankcomputing.com>
 
 
 from ..abstract_package import AbstractPackage
@@ -13,10 +13,17 @@ _QT_METADATA = {
         VersionedMetadata(
             lib_deps={'': ('Qt3DQuickAnimation', )}),
 
-    'Qt3DCore':
+    'Qt3DCore': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={'': ('QtConcurrent', )},
+            qml_names=('Qt3D', ),
+            sboms=('qt3d', ),
+        ),
         VersionedMetadata(
             lib_deps={'': ('QtConcurrent', )},
-            qml_names=('Qt3D', )),
+            qml_names=('Qt3D', ),
+        )
+    ),
 
     'Qt3DExtras':
         VersionedMetadata(

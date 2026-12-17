@@ -14,8 +14,7 @@ from .wheel import create_wheel, write_record_file
 
 
 def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
-        openssl_dir, exclude, arch, subwheel, qt_module_version,
-        ignore_missing):
+        openssl_dir, exclude, arch, subwheel, package_version, ignore_missing):
     """ Create a wheel containing the subset of a Qt installation required for
     a particular PyQt package.
     """
@@ -32,15 +31,15 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
     if package_factory is None:
         raise UserException(f"'{package}' is not a supported package")
 
-    package = package_factory(qt_dir, qt_module_version)
+    package = package_factory(qt_dir, package_version)
 
     version_str = package.qt_version_str
     if suffix:
         version_str += suffix
 
-    # The Qt module version defaults to the Qt installation version.
-    if not qt_module_version:
-        qt_module_version = version_str
+    # The Package version defaults to the Qt installation version.
+    if not package_version:
+        package_version = version_str
 
     # Construct the tag.
     qt_arch = os.path.basename(qt_dir)
@@ -117,7 +116,7 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
 
     # Construct the name of the wheel.
     name_parts = [package_full_name.replace('-', '_').lower()]
-    name_parts.append(qt_module_version)
+    name_parts.append(package_version)
 
     distinfo_dir = '-'.join(name_parts) + '.dist-info'
 
@@ -136,10 +135,14 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
     saved_cwd = os.getcwd()
     os.chdir(wheel_name)
 
+    # Create the .dist-info directory.
+    os.mkdir(distinfo_dir)
+
     # Bundle the relevant parts of the Qt installation.
     target_qt_dir = package.get_target_qt_dir()
-    lgpl = package.bundle_qt(target_qt_dir, platform_tag, exclude,
-            ignore_missing=ignore_missing, bindings=False, subwheel=subwheel)
+    lgpl = package.bundle_qt(target_qt_dir, distinfo_dir, platform_tag,
+            exclude, ignore_missing=ignore_missing, bindings=False,
+            subwheel=subwheel)
 
     if platform_tag in ('win32', 'win_amd64', 'win_arm64'):
         # Bundle the MSVC runtime if required.
@@ -150,9 +153,7 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
         if openssl:
             package.bundle_openssl(target_qt_dir, openssl_dir, platform_tag)
 
-    # Create the .dist-info directory and populate it from the prototypes.
-    os.mkdir(distinfo_dir)
-
+    # Populate the .dist-info directory from the prototypes.
     proto_dir = os.path.join(os.path.dirname(__file__), 'qt_wheel_distinfo')
     for proto in os.listdir(proto_dir):
         src = os.path.join(proto_dir, proto)
@@ -166,7 +167,7 @@ def qt_wheel(package, qt_dir, build_tag, suffix, msvc_runtime, openssl,
             metadata = metadata.replace('@RB_PACKAGE_NAME@', package_full_name)
             metadata = metadata.replace('@RB_PACKAGE_REQUIRES@',
                     package_requires)
-            metadata = metadata.replace('@RB_VERSION@', qt_module_version)
+            metadata = metadata.replace('@RB_VERSION@', package_version)
             metadata = metadata.replace('@RB_LICENSE@',
                     "LGPL v3" if lgpl else "GPL v3")
 

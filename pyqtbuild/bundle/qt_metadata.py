@@ -4,6 +4,7 @@
 
 
 import fnmatch
+import glob
 import os
 import shutil
 import subprocess
@@ -20,9 +21,9 @@ class VersionedMetadata:
 
     def __init__(self, *, version=None, until_version=None, name=None,
             lib_deps=None, other_lib_deps=None, exes=None, files=None,
-            others=None, dll=True, qml_names=None, translations=None,
-            excluded_plugins=None, included_plugins=None, lgpl=True,
-            legacy=False, subwheel_files=None):
+            others=None, dll=True, qml_names=None, sboms=None,
+            translations=None, excluded_plugins=None, included_plugins=None,
+            lgpl=True, legacy=False, subwheel_files=None):
         """ Initialise the versioned bindings. """
 
         self._version = version
@@ -35,6 +36,7 @@ class VersionedMetadata:
         self._others = {} if others is None else others
         self._dll = dll
         self._qml_names = qml_names
+        self._sboms = () if sboms is None else sboms
         self._translations = () if translations is None else translations
         self._excluded_plugins = excluded_plugins
         self._included_plugins = included_plugins
@@ -43,8 +45,8 @@ class VersionedMetadata:
         self.lgpl = lgpl
         self.legacy = legacy
 
-    def bundle(self, name, target_qt_dir, qt_dir, platform_tag, qt_version,
-            ignore_missing, subwheel):
+    def bundle(self, name, target_qt_dir, distinfo_dir, qt_dir, platform_tag,
+            qt_version, ignore_missing, subwheel):
         """ Bundle part of Qt as defined by the meta-data. """
 
         verbose(f"Bundling {name}")
@@ -206,6 +208,24 @@ class VersionedMetadata:
 
                     with open(fn, 'w') as f:
                         f.write(content)
+
+        # Bundle any SBOM files.
+        if self._sboms:
+            target_sbom_dir = os.path.join(distinfo_dir, 'sboms')
+            sbom_dir = os.path.join(qt_dir, 'sbom')
+
+            # Remove any existing SBOMs as they will not get overwritten if
+            # they relate to a different Qt version.
+            for sbom_name in self._sboms:
+                for old_sbom in glob.glob(os.path.join(target_sbom_dir, sbom_name + '*')):
+                    os.remove(old_sbom)
+
+            for sbom in os.listdir(sbom_dir):
+                for sbom_name in self._sboms:
+                    if sbom.startswith(sbom_name):
+                        self._bundle_file(sbom, target_sbom_dir, sbom_dir,
+                                platform_tag, macos_thin_arch, ignore_missing,
+                                skip_files=skip_files, might_be_code=False)
 
         # Bundle anything else.
         for metadata_arch, others in self._others.items():

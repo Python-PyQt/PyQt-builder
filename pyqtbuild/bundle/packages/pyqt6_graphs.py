@@ -12,6 +12,7 @@ _QT_METADATA = {
     'QtGraphs': (
         VersionedMetadata(version=(6, 12, 0), lgpl=False,
             lib_deps={'': ('QtGraphs2DImpl', )},
+            sboms=('qtgraphs', ),
         ),
         VersionedMetadata(version=(6, 8, 0), lgpl=False)
     ),

@@ -102,6 +102,15 @@ def bundle(wheel_path, qt_dir, build_tag_suffix, msvc_runtime, openssl,
     verbose("Unpacking {0}".format(wheel_name))
     unpack_wheel(wheel_path)
 
+    # Find the .dist-info directory.
+    for distinfo_dir in os.listdir('.'):
+        if fnmatch.fnmatch(distinfo_dir, '*.dist-info'):
+            break
+    else:
+        raise UserException(
+                "'{0}' doesn't contain a .dist-info directory".format(
+                        wheel_path))
+
     # Remove any existing bundled Qt installation while protecting some
     # specific directories.
     verbose("Removing any existing Qt bundle")
@@ -114,7 +123,8 @@ def bundle(wheel_path, qt_dir, build_tag_suffix, msvc_runtime, openssl,
                         ignore_errors=True)
 
     # Bundle the relevant parts of the Qt installation.
-    package.bundle_qt(target_qt_dir, platform_tag, exclude, ignore_missing)
+    package.bundle_qt(target_qt_dir, distinfo_dir, platform_tag, exclude,
+            ignore_missing)
 
     if platform_tag in ('win32', 'win_amd64'):
         # Bundle the MSVC runtime if required.
@@ -124,15 +134,6 @@ def bundle(wheel_path, qt_dir, build_tag_suffix, msvc_runtime, openssl,
         # Bundle OpenSSL if required.
         if openssl:
             package.bundle_openssl(target_qt_dir, openssl_dir, platform_tag)
-
-    # Find the .dist-info directory.
-    for distinfo_dir in os.listdir('.'):
-        if fnmatch.fnmatch(distinfo_dir, '*.dist-info'):
-            break
-    else:
-        raise UserException(
-                "'{0}' doesn't contain a .dist-info directory".format(
-                        wheel_path))
 
     # Remove any dependency on an external Qt wheel from the METADATA file.
     update_metadata = False

@@ -11,7 +11,9 @@ from ..qt_metadata import VersionedMetadata
 _QT_METADATA = {
     'QtCanvasPainter':
         VersionedMetadata(version=(6, 12, 0), lgpl=False,
-            lib_deps={'': ('QtCanvas2D', )}),
+            lib_deps={'': ('QtCanvas2D', )},
+            sboms=('qtcanvaspainter', ),
+        ),
 }
 
 

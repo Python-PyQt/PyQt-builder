@@ -10,8 +10,13 @@ from .pyqt import PyQt
 
 # The Qt meta-data for this package.
 _QT_METADATA = {
-    'QAxContainer':
-        VersionedMetadata(dll=False),
+    'QAxContainer': (
+        VersionedMetadata(version=(6, 12, 0),
+            sboms=('qtactiveqt', ),
+            dll=False,
+        ),
+        VersionedMetadata(dll=False)
+    ),
 
     'QtBluetooth':
         VersionedMetadata(version=(6, 2, 0)),
@@ -23,6 +28,12 @@ _QT_METADATA = {
                     'libicui18n.so.73', 'libicuuc.so.73', 'libicudata.so.73',
                 ),
             },
+            # The SBOM also covers QtBluetooth, QtDBus, QtGui, QtNfc, QtOpenGL,
+            # QtOpenGLWidgets, QtPrintSupport, QtSql, QtTest, QtWidgets and
+            # QtXml.
+            sboms=(
+                'qtbase', 'qtimageformats', 'qttranslations',
+            ),
             translations=(
                 'qt_', 'qt_help', 'qtbase', 'qtconnectivity', 'qtdeclarative',
                 'qtlocation', 'qtmultimedia', 'qtquickcontrols2',
@@ -102,8 +113,13 @@ _QT_METADATA = {
         )
     ),
 
-    'QtHelp':
-        VersionedMetadata(),
+    'QtHelp': (
+        VersionedMetadata(version=(6, 12, 0),
+            # The SBOM also covers QtDesigner.
+            sboms=('qttools', ),
+        ),
+        VersionedMetadata()
+    ),
 
     #'QtLocation':
     #    VersionedMetadata(),
@@ -130,6 +146,8 @@ _QT_METADATA = {
                     'swresample-7.dll', 'swscale-10.dll',
                 ),
             },
+            # The SBOM also covers QtMultimediaWidgets and QtSpatialAudio.
+            sboms=('qtmultimedia', ),
         ),
         VersionedMetadata(version=(6, 8, 0),
             lib_deps={'': ('QtMultimediaQuick', )},
@@ -184,8 +202,13 @@ _QT_METADATA = {
     'QtMultimediaWidgets':
         VersionedMetadata(version=(6, 2, 0)),
 
-    'QtNetwork':
-        VersionedMetadata(),
+    'QtNetwork': (
+        VersionedMetadata(version=(6, 12, 0),
+            # The SBOM also covers QtBluetooth and QtNfc.
+            sboms=('qtnetwork', ),
+        ),
+        VersionedMetadata()
+    ),
 
     'QtNfc':
         VersionedMetadata(version=(6, 2, 0)),
@@ -204,15 +227,34 @@ _QT_METADATA = {
     'QtPdfWidgets':
         VersionedMetadata(version=(6, 4, 0), until_version=(6, 12, 0)),
 
-    'QtPositioning':
+    'QtPositioning': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={'': ('QtPositioningQuick', )},
+            sboms=('qtpositioning', ),
+        ),
         VersionedMetadata(version=(6, 2, 0),
             lib_deps={'': ('QtPositioningQuick', )},
-        ),
+        )
+    ),
 
     'QtPrintSupport':
         VersionedMetadata(),
 
     'QtQml': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={
+                '': (
+                    'QtQmlCore', 'QtQmlMeta', 'QtQmlModels',
+                    'QtQmlWorkerScript', 'QtLabsAnimation',
+                    'QtLabsFolderListModel', 'QtLabsPlatform',
+                    'QtLabsQmlModels', 'QtLabsSettings', 'QtLabsSharedImage',
+                    'QtLabsStyleKit', 'QtLabsStyleKitImpl',
+                    'QtLabsSynchronizer', 'QtLabsWavefrontMesh',
+                ),
+            },
+            # The SBOM also covers QtQuick and QtQuickWidgets.
+            sboms=('qtdeclarative', ),
+        ),
         VersionedMetadata(version=(6, 11, 0),
             lib_deps={
                 '': (
@@ -340,6 +382,8 @@ _QT_METADATA = {
                     'QtQuickVectorImageHelpers',
                 ),
             },
+            # QtQuick itself is covered by QtQml.
+            sboms=('qtquicktimeline', ),
         ),
         VersionedMetadata(version=(6, 8, 0),
             lib_deps={
@@ -423,6 +467,20 @@ _QT_METADATA = {
     ),
 
     'QtQuick3D': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={
+                '': (
+                    'QtConcurrent', 'QtQuick3DAssetImport',
+                    'QtQuick3DAssetUtils', 'QtQuick3DEffects',
+                    'QtQuick3DGlslParser', 'QtQuick3DHelpers',
+                    'QtQuick3DHelpersImpl', 'QtQuick3DIblBaker',
+                    'QtQuick3DParticles', 'QtQuick3DPhysics',
+                    'QtQuick3DPhysicsHelpers', 'QtQuick3DRuntimeRender',
+                    'QtQuick3DUtils', 'QtShaderTools', 'QtQuick3DXr',
+                ),
+            },
+            sboms=('qtquick3d', 'qtquick3dphysics', 'qtshadertools'),
+        ),
         VersionedMetadata(version=(6, 8, 0),
             lib_deps={
                 '': (
@@ -496,18 +554,32 @@ _QT_METADATA = {
     'QtQuickWidgets':
         VersionedMetadata(),
 
-    'QtRemoteObjects':
+    'QtRemoteObjects': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={'': ('QtRemoteObjectsQml', )},
+            sboms=('qtremoteobjects', ),
+        ),
         VersionedMetadata(version=(6, 2, 0),
             lib_deps={'': ('QtRemoteObjectsQml', )},
-        ),
+        )
+    ),
 
-    'QtSensors':
+    'QtSensors': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={'': ('QtSensorsQuick', )},
+            sboms=('qtsensors', ),
+        ),
         VersionedMetadata(version=(6, 2, 0),
             lib_deps={'': ('QtSensorsQuick', )},
-        ),
+        )
+    ),
 
-    'QtSerialPort':
-        VersionedMetadata(version=(6, 2, 0)),
+    'QtSerialPort': (
+        VersionedMetadata(version=(6, 12, 0),
+            sboms=('qtserialport', ),
+        ),
+        VersionedMetadata(version=(6, 2, 0))
+    ),
 
     'QtSpatialAudio':
         VersionedMetadata(version=(6, 5, 0),
@@ -517,24 +589,42 @@ _QT_METADATA = {
     'QtSql':
         VersionedMetadata(),
 
-    'QtStateMachine':
+    'QtStateMachine': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={'': ('QtStateMachineQml', )},
+            sboms=('qtscxml', ),
+        ),
         VersionedMetadata(
             lib_deps={'': ('QtStateMachineQml', )},
-        ),
-
-    'QtSvg':
-        VersionedMetadata(),
-
-    'QtSvgWidgets':
-        VersionedMetadata(),
+        )
+    ),
 
     'QtTest':
         VersionedMetadata(),
 
-    'QtTextToSpeech':
-        VersionedMetadata(version=(6, 4, 0)),
+    'QtTextToSpeech': (
+        VersionedMetadata(version=(6, 12, 0),
+            sboms=('qtspeech', ),
+        ),
+        VersionedMetadata(version=(6, 4, 0))
+    ),
+
+    'QtSvg': (
+        VersionedMetadata(version=(6, 12, 0),
+            # The SBOM also covers QtSvgWidgets.
+            sboms=('qtsvg', ),
+        ),
+        VersionedMetadata()
+    ),
+
+    'QtSvgWidgets':
+        VersionedMetadata(),
 
     'QtWebChannel': (
+        VersionedMetadata(version=(6, 12, 0),
+            lib_deps={'': ('QtWebChannelQuick', )},
+            sboms=('qtwebchannel', ),
+        ),
         # The quick library may have been present from the start.
         VersionedMetadata(version=(6, 6, 0),
             lib_deps={'': ('QtWebChannelQuick', )},
@@ -542,8 +632,12 @@ _QT_METADATA = {
         VersionedMetadata(version=(6, 2, 0))
     ),
 
-    'QtWebSockets':
-        VersionedMetadata(version=(6, 2, 0)),
+    'QtWebSockets': (
+        VersionedMetadata(version=(6, 12, 0),
+            sboms=('qtwebsockets', ),
+        ),
+        VersionedMetadata(version=(6, 2, 0))
+    ),
 
     'QtWidgets':
         VersionedMetadata(),

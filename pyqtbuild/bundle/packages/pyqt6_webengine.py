@@ -10,6 +10,28 @@ from ..qt_metadata import VersionedMetadata
 # The Qt meta-data for this package.
 _QT_METADATA = {
     'QtWebEngineCore': (
+        VersionedMetadata(version=(6, 12, 0),
+            translations=('qtwebengine', ),
+            other_lib_deps={
+                'macos': ('QtWebEngineCore.framework/Helpers/QtWebEngineProcess.app/Contents/Info.plist', )},
+            sboms=(
+                'qtwebengine', 'qtwebengine-chromium-pdf',
+                'qtwebengine-chromium-webengine',
+            ),
+            exes={
+                'linux': ('libexec/QtWebEngineProcess', ),
+                'macos': ('lib/QtWebEngineCore.framework/Helpers/QtWebEngineProcess.app/Contents/MacOS/QtWebEngineProcess', ),
+                'win':   ('bin\\QtWebEngineProcess.exe', )},
+            files={
+                'win':  (('lib\\Qt6Core.lib',
+                        "Enable QtWebEngineProcess to find it's resources.\n"), )},
+            included_plugins=(('webview', 'qtwebview_webengine'), ),
+            others={
+                'linux': ('resources', 'translations/qtwebengine_locales'),
+                'win':   ('resources', 'translations\\qtwebengine_locales')},
+            subwheel_files={
+                '':      (('qtlib', 'QtWebEngineCore'), )},
+        ),
         VersionedMetadata(version=(6, 2, 0),
             translations=('qtwebengine', ),
             other_lib_deps={
@@ -26,7 +48,8 @@ _QT_METADATA = {
                 'linux': ('resources', 'translations/qtwebengine_locales'),
                 'win':   ('resources', 'translations\\qtwebengine_locales')},
             subwheel_files={
-                '':      (('qtlib', 'QtWebEngineCore'), )}),
+                '':      (('qtlib', 'QtWebEngineCore'), )},
+        ),
         VersionedMetadata(version=(6, 2, 0),
             translations=('qtwebengine', ),
             other_lib_deps={
@@ -42,7 +65,9 @@ _QT_METADATA = {
                 'linux': ('resources', 'translations/qtwebengine_locales'),
                 'win':   ('resources', 'translations\\qtwebengine_locales')},
             subwheel_files={
-                '':      (('qtlib', 'QtWebEngineCore'), )})),
+                '':      (('qtlib', 'QtWebEngineCore'), )},
+        )
+    ),
 
     'QtWebEngineQuick':
         VersionedMetadata(version=(6, 2, 0),

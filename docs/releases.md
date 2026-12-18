@@ -1,5 +1,21 @@
 # Release Notes
 
+## v1.22.0
+
+### Qt SBOM files
+
+`pyqt-bundle` and `pyqt-qt-wheel` now handle the Qt SBOM files.
+
+### `pyqt-qt-wheel`
+
+- A dependency on the root Qt wheel (e.g. PyQt6-Qt6) for the Qt installation
+  version is added to Qt wheels that use their own version numbers (e.g.
+  PyQt6-WebEngine-Qt6).
+- The `--qt-module-version` option has been renamed back to
+  `--package-version`.
+- Fixed a regression in v1.21.0 that broke `pyqt-qt-wheel`.
+
+
 ## v1.21.0
 
 ### PyQt6-Pdf

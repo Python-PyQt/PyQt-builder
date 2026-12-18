@@ -13,7 +13,7 @@ project = 'PyQt-builder'
 copyright = '{0} Phil Thompson <phil@riverbankcomputing.com>'.format(
         date.today().year)
 author = 'Phil Thompson'
-version = 'v1.21.0'
+version = 'v1.22.0'
 
 
 # -- General configuration ---------------------------------------------------

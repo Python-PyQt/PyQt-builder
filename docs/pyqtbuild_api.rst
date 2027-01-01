@@ -96,10 +96,18 @@ used by a project's :file:`project.py` file.
         overridden in the :file:`pyproject.toml` file or by using a tool
         command line option.
 
+    .. py:method:: get_qt_wheel_requirement()
+
+        Return the name of the Qt wheel that the project depends on.  ``None``
+        should be returned if there is no dependency.  The default
+        implementation returns the name of the project.
+
+        :return: the name of the wheel (excluding any ``-Qt`` suffix).
+
     .. py:method:: get_version_tag()
 
-        Return the version tag (ie. a '_' separated 3-tuple version number) to
-        be used in the default tags.  This allows a project to use a version
+        Return the version tag (ie. a ``_`` separated 3-tuple version number)
+        to be used in the default tags.  This allows a project to use a version
         tag that is not based on the Qt version number.
 
         :return: the version tag.

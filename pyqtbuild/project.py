@@ -193,6 +193,33 @@ class PyQtProject(Project):
 
         return options
 
+    def get_qt_wheel_requirement(self):
+        """ Return the name of the Qt wheel (excluding the '-Qt' suffix) that
+        the project depends on.  None is returned if there is no dependency.
+        This default implementation returns the name of the project.
+        """
+
+        return self.name.replace('_commercial', '')
+
+    def get_requires_dists(self):
+        """ Return any 'Requires-Dist' to add to the project's meta-data. """
+
+        # Get the sip module requirement.
+        requires_dists = super().get_requires_dists()
+
+        # If we are targeting a Qt installation from a wheel then add that
+        # wheel as a requirement.
+        if self.target_qt_dir:
+            name = self.get_qt_wheel_requirement()
+            if name:
+                qt_version = self.builder.qt_version_str
+                qt_major = qt_version[0]
+
+                requires_dists.append(
+                        f'"{name}-Qt{qt_major} (>={qt_version})"')
+
+        return requires_dists
+
     def get_version_tag(self):
         """ Return the version tag (ie. a '_' separated 3-tuple version number)
         to be used in the default tags.  This allows a project to use a version
